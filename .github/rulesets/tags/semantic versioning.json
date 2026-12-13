@@ -1,0 +1,56 @@
+{
+  "id": 6732884,
+  "name": "semantic versioning",
+  "target": "tag",
+  "source_type": "Repository",
+  "source": "EED-Solutions/eed_basic_utils",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/tags/*.*.*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "update"
+    },
+    {
+      "type": "required_signatures"
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "ruff / Run Ruff",
+            "integration_id": 15368
+          },
+          {
+            "context": "pytests / Run Pytests (3.12)",
+            "integration_id": 15368
+          },
+          {
+            "context": "pytests / Run Pytests (3.13)",
+            "integration_id": 15368
+          },
+          {
+            "context": "pytests-cov / Run Pytests with Coverage",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ],
+  "bypass_actors": []
+}

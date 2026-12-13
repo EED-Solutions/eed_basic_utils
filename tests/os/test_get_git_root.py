@@ -1,5 +1,6 @@
-from eed_basic_utils.os import get_git_root
 import pytest
+
+from eed_basic_utils.os import get_git_root
 
 
 @pytest.mark.parametrize(
