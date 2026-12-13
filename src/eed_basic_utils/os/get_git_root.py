@@ -1,8 +1,7 @@
 from pathlib import Path
-from typing import Optional
 
 
-def get_git_root(path: Optional[Path] = None) -> Path | None:
+def get_git_root(path: Path | None = None) -> Path | None:
     """
     Returns the root directory of the git repository containing the given path.
 
